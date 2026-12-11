@@ -1,19 +1,18 @@
 // refactored by Wisanu (use vanilla js)
 // version 3 
 function copyScore() {
-  const init = document.getElementById("init").value || "1";
-  const textInput = document.getElementById("text").value.trim().split("\n");
-
-  const score = textInput.map((line) => line.split(/\s/));
+  const score = document
+    .getElementById("text")
+    .value.trim()
+    .split("\n")
+    .map((line) => line.trim());
 
   const result = `var eScore = JSON.parse('${JSON.stringify(score)}');
-     var init = ${init - 1};
-     const lists = document.querySelectorAll(".ticnb");
-     eScore.forEach((scoreRow, i) => {
-        let row = lists[i].parentElement.querySelectorAll("input");
-        scoreRow.forEach((score, j) => {
-          row[j + init].value = score;
-        });
+     const lists = document.querySelectorAll(".rowHover");
+     eScore.forEach((s, i) => {
+        if (!lists[i]) return;
+        const input = lists[i].querySelector('input[type="text"]');
+        if (input) input.value = s;
       });`;
   const copyElement = document.getElementById("copy");
   copyElement.value = result;
